@@ -14,14 +14,14 @@
 }
 
 .site-interior h2 {
-  margin: 44px 0 14px;
-  padding-bottom: 8px;
+  margin: 44px 0 16px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
-  font-size: 13px;
+  font-size: var(--text-heading);
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--on-surface-variant);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--on-surface);
 }
 
 .site-interior h3 {
@@ -212,15 +212,16 @@
 
 .journal-entry {
   padding: 20px 22px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
+  border-radius: 16px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
   background: var(--surface);
-  transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out);
+  transition: box-shadow var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .journal-entry:hover {
-    border-color: var(--border-strong);
+    box-shadow: var(--shadow-border-hover);
     background: var(--surface-subtle);
   }
 }

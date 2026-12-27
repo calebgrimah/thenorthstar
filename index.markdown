@@ -24,7 +24,7 @@ description: Senior Software Engineer with 8+ years building production web, mob
 
       <div class="intro-bio">
         <p>
-          I'm a Senior Software Engineer with <strong>8+ years of experience</strong> designing, building, and operating production software across web, mobile, backend, and connected-TV platforms. I own the full lifecycle—from data modeling, REST/reactive APIs, and double-entry financial ledgers to cross-platform interfaces, performance tuning, and production debugging.
+          I'm a Senior Software Engineer with <strong>8+ years of experience</strong> designing, building, and operating production software across web, mobile, backend, and connected-TV platforms. I own the full lifecycle, from data modeling, REST/reactive APIs, and double-entry financial ledgers to cross-platform interfaces, performance tuning, and production debugging.
         </p>
         <p>
           Most recently at <strong>Endeavor Streaming</strong> building live and on-demand video apps across web, iOS, Android, and Smart TVs, and previously 4.5 years at <strong>eHealth Africa</strong> shipping digital healthcare products across clinical, mobile, and backend teams. Independently, I'm building <a href="https://astera.africa" target="_blank" rel="noopener noreferrer">Astera</a> and <a href="https://expertinsight.app" target="_blank" rel="noopener noreferrer">Expert Insight</a>.
@@ -91,7 +91,7 @@ description: Senior Software Engineer with 8+ years building production web, mob
   <!-- Production Systems & Selected Work (2-Column Grid) -->
   <section id="portfolio" class="min-section" aria-labelledby="work-heading">
     <div class="min-section-head">
-      <h2 id="work-heading" class="min-section-title">Production Systems</h2>
+      <h2 id="work-heading" class="min-section-title">Production systems</h2>
 
       <div class="filter-tabs" role="tablist" aria-label="Filter projects">
         <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
@@ -224,7 +224,7 @@ description: Senior Software Engineer with 8+ years building production web, mob
         <span class="exp-dates tabular-nums">Apr 2018 – May 2019</span>
         <div class="exp-body">
           <h3 class="exp-title">Software Engineer · <span class="exp-company">Biosec Solutions</span> (Abuja)</h3>
-          <p class="exp-desc">Built BioConnect and BioSuite biometric identity systems in Java, Spring Boot, and Android—integrating Neurotechnology fingerprint SDKs with RBAC REST APIs.</p>
+          <p class="exp-desc">Built BioConnect and BioSuite biometric identity systems in Java, Spring Boot, and Android, integrating Neurotechnology fingerprint SDKs with RBAC REST APIs.</p>
         </div>
       </div>
 
@@ -241,7 +241,7 @@ description: Senior Software Engineer with 8+ years building production web, mob
   <!-- Engineering Principles -->
   <section id="principles" class="min-section" aria-labelledby="principles-heading">
     <div class="min-section-head">
-      <h2 id="principles-heading" class="min-section-title">How I Work</h2>
+      <h2 id="principles-heading" class="min-section-title">How I work</h2>
     </div>
 
     <div class="principles-grid">
@@ -256,7 +256,7 @@ description: Senior Software Engineer with 8+ years building production web, mob
           </svg>
         </div>
         <h3 class="principle-title">End-to-End Ownership</h3>
-        <p class="principle-desc">From schema design, API contracts, and double-entry ledgers to web, mobile, and Smart-TV UI—owning features across the stack so teams ship faster with fewer handoff gaps.</p>
+        <p class="principle-desc">From schema design, API contracts, and double-entry ledgers to web, mobile, and Smart-TV UI, owning features across the stack so teams ship faster with fewer handoff gaps.</p>
       </div>
       <div class="principle-card">
         <div class="principle-illus" aria-hidden="true">
@@ -288,7 +288,7 @@ description: Senior Software Engineer with 8+ years building production web, mob
   <!-- Technical & Leadership Skills (3x2 Technical + Full-Width Non-Technical Leadership) -->
   <section id="skills" class="min-section" aria-labelledby="skills-heading">
     <div class="min-section-head">
-      <h2 id="skills-heading" class="min-section-title">Skills, System Design &amp; Leadership</h2>
+      <h2 id="skills-heading" class="min-section-title">Skills, system design &amp; leadership</h2>
       <a href="{{ '/calebgrimah/' | relative_url }}#technical-focus" class="text-link">Full technical profile →</a>
     </div>
 
