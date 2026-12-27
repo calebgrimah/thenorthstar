@@ -14,8 +14,25 @@
   {%-seo title=false-%}
   {%-feed_meta-%}
 
-  <link rel="icon" type="image/svg+xml" href="{{ "/assets/favicon.svg" | relative_url }}" />
-  <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}" />
+
+  <!-- Unified Minimal Typography: Alata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('northstar-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
   {% if page.layout == 'home' %}
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}" />
   {% else %}
