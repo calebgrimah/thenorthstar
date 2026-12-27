@@ -78,10 +78,31 @@
     });
   }
 
-  // Project filtering
+  // Project filtering with smooth sliding active indicator (transform-only)
+  const filterBar = document.querySelector('.filter-tabs');
   const filterTabs = document.querySelectorAll('.filter-tab[data-filter]');
+  const filterIndicator = document.querySelector('.filter-indicator');
   const filterRows = document.querySelectorAll('[data-project-category]');
+
+  const moveFilterIndicator = (activeTab) => {
+    if (!filterBar || !filterIndicator || !activeTab) return;
+    const barRect = filterBar.getBoundingClientRect();
+    const tabRect = activeTab.getBoundingClientRect();
+    const x = tabRect.left - barRect.left;
+    filterIndicator.style.transform = `translateX(${x}px) scaleX(${tabRect.width})`;
+    filterIndicator.style.opacity = '1';
+  };
+
   if (filterTabs.length && filterRows.length) {
+    const initialActive = document.querySelector('.filter-tab.is-active');
+    if (initialActive) {
+      requestAnimationFrame(() => moveFilterIndicator(initialActive));
+      window.addEventListener('resize', () => {
+        const current = document.querySelector('.filter-tab.is-active');
+        if (current) moveFilterIndicator(current);
+      });
+    }
+
     filterTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const selected = tab.getAttribute('data-filter');
@@ -90,6 +111,7 @@
           t.classList.toggle('is-active', active);
           t.setAttribute('aria-selected', String(active));
         });
+        moveFilterIndicator(tab);
         filterRows.forEach((row) => {
           const cat = row.getAttribute('data-project-category');
           row.classList.toggle('is-hidden', selected !== 'all' && cat !== selected);

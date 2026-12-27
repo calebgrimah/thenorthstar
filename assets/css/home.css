@@ -158,11 +158,31 @@
 .intro-aside {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   padding: 20px 22px;
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(17, 22, 37, 0.04);
+}
+
+.aside-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.aside-kicker {
+  font-size: 11.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.aside-constellation {
+  color: var(--primary);
+  opacity: 0.85;
 }
 
 .aside-facts {
@@ -271,11 +291,13 @@
   color: var(--on-surface-variant);
 }
 
-/* Minimal Filter Links */
+/* Minimal Filter Links with Sliding Hardware-Accelerated Indicator */
 .filter-tabs {
+  position: relative;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 16px;
+  padding-bottom: 4px;
 }
 
 .filter-tab {
@@ -284,13 +306,34 @@
   background: transparent;
   font-size: 13.5px;
   color: var(--on-surface-variant);
-  border-bottom: 1px solid transparent;
-  transition: color var(--dur-state) var(--ease-out), border-color var(--dur-state) var(--ease-out);
+  transition: color var(--dur-state) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filter-tab:hover {
+    color: var(--on-surface);
+  }
+}
+
+.filter-tab:active {
+  transform: scale(0.96);
 }
 
 .filter-tab.is-active {
   color: var(--primary);
-  border-bottom-color: var(--primary);
+}
+
+.filter-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 1px;
+  border-radius: 2px;
+  background: var(--primary);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 220ms var(--ease-out), opacity 160ms var(--ease-out);
 }
 
 /* Production Systems 2-Column Clean Grid */
@@ -346,6 +389,34 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+}
+
+.work-card-id {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.work-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  flex-shrink: 0;
+  transition: background-color var(--dur-state) var(--ease-out), border-color var(--dur-state) var(--ease-out), transform var(--dur-state) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover .work-emblem {
+    border-color: var(--primary);
+    transform: scale(1.04);
+  }
 }
 
 .work-card-title {
@@ -491,11 +562,26 @@
 .principle-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 20px 22px;
-  border-radius: var(--radius-md);
+  gap: 10px;
+  padding: 22px;
+  border-radius: 12px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
+  transition: transform var(--dur-state) var(--ease-out), border-color var(--dur-state) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .principle-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+}
+
+.principle-illus {
+  display: inline-flex;
+  align-items: center;
+  color: var(--on-surface);
+  margin-bottom: 2px;
 }
 
 .principle-title {

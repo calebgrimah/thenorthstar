@@ -52,6 +52,16 @@ description: Senior Software Engineer with 8+ years building production web, mob
     </div>
 
     <aside class="intro-aside" aria-label="Quick details">
+      <div class="aside-header">
+        <span class="aside-kicker">At a glance</span>
+        <svg class="aside-constellation" width="44" height="24" viewBox="0 0 44 24" fill="none" aria-hidden="true">
+          <path d="M4 18L16 8L28 14L40 4" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5" opacity="0.45"/>
+          <circle cx="4" cy="18" r="2" fill="currentColor" opacity="0.5"/>
+          <circle cx="16" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="28" cy="14" r="1.8" fill="currentColor" opacity="0.55"/>
+          <path d="M40 0.5L40.9 3.1L43.5 4L40.9 4.9L40 7.5L39.1 4.9L36.5 4L39.1 3.1Z" fill="currentColor"/>
+        </svg>
+      </div>
       <dl class="aside-facts">
         <div class="aside-fact">
           <dt>Location</dt>
@@ -88,6 +98,7 @@ description: Senior Software Engineer with 8+ years building production web, mob
         <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="founder">Founder</button>
         <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="streaming">Streaming</button>
         <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="healthcare">Healthcare</button>
+        <span class="filter-indicator" aria-hidden="true"></span>
       </div>
     </div>
 
@@ -96,9 +107,27 @@ description: Senior Software Engineer with 8+ years building production web, mob
       <article id="{{ project.id }}" class="work-card" data-project-category="{{ project.category }}">
         <div class="work-card-top">
           <div class="work-card-head">
-            <div>
-              <h3 class="work-card-title">{{ project.title }}</h3>
-              <p class="work-card-subtitle">{{ project.subtitle }}</p>
+            <div class="work-card-id">
+              <span class="work-emblem" aria-hidden="true">
+                {% case project.id %}
+                {% when 'astera' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+                {% when 'expert-insight' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+                {% when 'vesper' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M10 8.5l5 2.5-5 2.5v-5z"/></svg>
+                {% when 'ehealth-suite' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
+                {% when 'arcadereality' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                {% else %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7v3a7 7 0 0 0 14 0V9a7 7 0 0 0-7-7z"/><path d="M9 10a3 3 0 0 1 6 0v3M12 10v5"/></svg>
+                {% endcase %}
+              </span>
+              <div>
+                <h3 class="work-card-title">{{ project.title }}</h3>
+                <p class="work-card-subtitle">{{ project.subtitle }}</p>
+              </div>
             </div>
             <a
               href="{{ project.url }}"
@@ -107,7 +136,7 @@ description: Senior Software Engineer with 8+ years building production web, mob
               class="work-card-ext"
               aria-label="Visit {{ project.title }}"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17L17 7M7 7h10v10"></path>
               </svg>
             </a>
@@ -217,14 +246,39 @@ description: Senior Software Engineer with 8+ years building production web, mob
 
     <div class="principles-grid">
       <div class="principle-card">
+        <div class="principle-illus" aria-hidden="true">
+          <svg width="48" height="36" viewBox="0 0 48 36" fill="none">
+            <rect x="3" y="4" width="22" height="14" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M3 9h22" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+            <rect x="29" y="14" width="16" height="18" rx="2.5" stroke="var(--primary)" stroke-width="1.4"/>
+            <path d="M34 28h6" stroke="var(--primary)" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M14 22v6h11" stroke="var(--secondary)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2.5"/>
+          </svg>
+        </div>
         <h3 class="principle-title">End-to-End Ownership</h3>
         <p class="principle-desc">From schema design, API contracts, and double-entry ledgers to web, mobile, and Smart-TV UI—owning features across the stack so teams ship faster with fewer handoff gaps.</p>
       </div>
       <div class="principle-card">
+        <div class="principle-illus" aria-hidden="true">
+          <svg width="48" height="36" viewBox="0 0 48 36" fill="none">
+            <path d="M24 3l12 4.5v8.5c0 7.2-5.1 13.4-12 16-6.9-2.6-12-8.8-12-16V7.5L24 3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M19 17.5l3.2 3.2 6.8-7" stroke="var(--secondary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8" cy="18" r="2" stroke="var(--primary)" stroke-width="1.3"/>
+            <circle cx="40" cy="18" r="2" stroke="var(--primary)" stroke-width="1.3"/>
+          </svg>
+        </div>
         <h3 class="principle-title">Correctness Under Failure</h3>
         <p class="principle-desc">Designing for unreliable networks, concurrent races, and resource-constrained devices with idempotent operations, database constraints, offline sync queues, and clear observability.</p>
       </div>
       <div class="principle-card">
+        <div class="principle-illus" aria-hidden="true">
+          <svg width="48" height="36" viewBox="0 0 48 36" fill="none">
+            <circle cx="12" cy="9" r="3" stroke="var(--primary)" stroke-width="1.4"/>
+            <circle cx="12" cy="27" r="3" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="34" cy="18" r="3.5" stroke="var(--secondary)" stroke-width="1.4"/>
+            <path d="M12 12v12M15 9h7c4 0 6 3 6 9h2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
         <h3 class="principle-title">Pragmatic Craft &amp; Mentorship</h3>
         <p class="principle-desc">Writing reviewable, maintainable SOLID code, diagnosing root causes in production, and multiplying team impact through code reviews, RFCs, and pair debugging.</p>
       </div>
