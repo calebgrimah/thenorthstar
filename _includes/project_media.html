@@ -1,7 +1,11 @@
-<figure class="project-media project-media--{{ include.project.id }}">
+<figure class="project-media project-media--{{ include.project.id }}{% unless include.project.detail_image %} project-media--single{% endunless %}">
   <div class="project-media-stage">
     <img class="project-media-main" src="{{ include.project.image | relative_url }}" alt="{{ include.project.image_alt }}" width="{{ include.project.image_width }}" height="{{ include.project.image_height }}" loading="lazy" decoding="async" />
+    {% if include.project.detail_image %}
     <img class="project-media-detail" src="{{ include.project.detail_image | relative_url }}" alt="{{ include.project.detail_image_alt }}" width="{{ include.project.detail_image_width }}" height="{{ include.project.detail_image_height }}" loading="lazy" decoding="async" />
+    {% endif %}
   </div>
+  {% if include.project.image_caption %}
   <figcaption>{{ include.project.image_caption }}</figcaption>
+  {% endif %}
 </figure>
