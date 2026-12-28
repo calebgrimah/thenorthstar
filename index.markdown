@@ -157,8 +157,8 @@ description: Senior Software Engineer with 8+ years building production web, mob
       <div class="case-modal-box">
         <div class="case-modal-head">
           <div>
-            <p class="case-kicker">{{ project.category_label }} · {{ project.metric }}</p>
             <h3 id="{{ project.id }}-modal-title" class="case-modal-title">{{ project.title }} — {{ project.subtitle }}</h3>
+            <p class="case-meta">{{ project.category_label }} · {{ project.metric }}</p>
           </div>
           <button type="button" class="case-modal-close" data-close-modal aria-label="Close architecture dialog">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">

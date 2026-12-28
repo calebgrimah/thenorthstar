@@ -1,14 +1,67 @@
 (() => {
+  // Interruptible toast with Sonner-style pause on hover & hidden tab
   let toastTimer = null;
-  function showToast(message) {
-    const el = document.getElementById('site-toast');
-    if (!el) return;
-    el.textContent = message;
-    el.classList.add('is-visible');
+  let toastRemaining = 0;
+  let toastStartedAt = 0;
+  const toastEl = document.getElementById('site-toast');
+
+  function startToastTimer(duration) {
     clearTimeout(toastTimer);
+    toastRemaining = duration;
+    toastStartedAt = Date.now();
     toastTimer = setTimeout(() => {
-      el.classList.remove('is-visible');
-    }, 2400);
+      if (toastEl) toastEl.classList.remove('is-visible');
+      toastRemaining = 0;
+    }, duration);
+  }
+
+  function pauseToastTimer() {
+    if (!toastRemaining || !toastTimer) return;
+    clearTimeout(toastTimer);
+    toastTimer = null;
+    toastRemaining = Math.max(0, toastRemaining - (Date.now() - toastStartedAt));
+  }
+
+  function resumeToastTimer() {
+    if (toastRemaining > 0 && !toastTimer && !document.hidden) {
+      startToastTimer(toastRemaining);
+    }
+  }
+
+  if (toastEl) {
+    toastEl.addEventListener('mouseenter', pauseToastTimer);
+    toastEl.addEventListener('mouseleave', resumeToastTimer);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseToastTimer();
+      else resumeToastTimer();
+    });
+  }
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    startToastTimer(2400);
+  }
+
+  // Blur-masked inline button label swap (emil-design-eng)
+  function flashButtonLabel(btn, nextLabel, restoreMs = 1800) {
+    if (!btn) return;
+    const original = btn.dataset.originalLabel || btn.textContent;
+    btn.dataset.originalLabel = original;
+    clearTimeout(btn._swapTimer);
+    btn.classList.add('is-swapping');
+    setTimeout(() => {
+      btn.textContent = nextLabel;
+      btn.classList.remove('is-swapping');
+    }, 90);
+    btn._swapTimer = setTimeout(() => {
+      btn.classList.add('is-swapping');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('is-swapping');
+      }, 90);
+    }, restoreMs);
   }
 
   // Sticky header hairline on scroll + top-of-page Home active reset
@@ -61,20 +114,30 @@
     });
   }
 
-  // Mobile menu
+  // Mobile menu (Escape & outside-click dismissal)
   const menuBtn = document.getElementById('mobile-menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   if (menuBtn && mobileNav) {
-    const closeMenu = () => {
+    const closeMenu = (returnFocus = false) => {
+      if (!mobileNav.classList.contains('is-open')) return;
       mobileNav.classList.remove('is-open');
       menuBtn.setAttribute('aria-expanded', 'false');
+      if (returnFocus) menuBtn.focus();
     };
     menuBtn.addEventListener('click', () => {
       const open = mobileNav.classList.toggle('is-open');
       menuBtn.setAttribute('aria-expanded', String(open));
     });
     mobileNav.querySelectorAll('a, button').forEach((item) => {
-      item.addEventListener('click', closeMenu);
+      item.addEventListener('click', () => closeMenu(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu(true);
+    });
+    document.addEventListener('click', (e) => {
+      if (mobileNav.classList.contains('is-open') && !mobileNav.contains(e.target) && !menuBtn.contains(e.target)) {
+        closeMenu(false);
+      }
     });
   }
 
@@ -103,19 +166,34 @@
       });
     }
 
-    filterTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const selected = tab.getAttribute('data-filter');
-        filterTabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        moveFilterIndicator(tab);
-        filterRows.forEach((row) => {
-          const cat = row.getAttribute('data-project-category');
-          row.classList.toggle('is-hidden', selected !== 'all' && cat !== selected);
-        });
+    const tabList = Array.from(filterTabs);
+    const activateTab = (tab) => {
+      const selected = tab.getAttribute('data-filter');
+      tabList.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      moveFilterIndicator(tab);
+      filterRows.forEach((row) => {
+        const cat = row.getAttribute('data-project-category');
+        row.classList.toggle('is-hidden', selected !== 'all' && cat !== selected);
+      });
+    };
+
+    tabList.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabList.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabList.length) % tabList.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabList.length - 1;
+        if (nextIdx !== -1) {
+          e.preventDefault();
+          tabList[nextIdx].focus();
+          activateTab(tabList[nextIdx]);
+        }
       });
     });
   }
@@ -170,6 +248,8 @@
     days.forEach((d, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(idx === 0));
       btn.className = 'booking-chip' + (idx === 0 ? ' is-selected' : '');
       btn.textContent = d.label;
       btn.dataset.value = d.label;
@@ -185,8 +265,12 @@
       const btn = e.target.closest('.booking-chip');
       if (!btn) return;
       const key = group.getAttribute('data-chip-group');
-      group.querySelectorAll('.booking-chip').forEach((c) => c.classList.remove('is-selected'));
+      group.querySelectorAll('.booking-chip').forEach((c) => {
+        c.classList.remove('is-selected');
+        c.setAttribute('aria-checked', 'false');
+      });
       btn.classList.add('is-selected');
+      btn.setAttribute('aria-checked', 'true');
       state[key] = btn.dataset.value || btn.textContent;
       if (key === 'day' && btn.dataset.iso) state.dayIso = btn.dataset.iso;
     });
@@ -276,6 +360,7 @@
         if (!navigator.clipboard || !state.summaryText) return;
         try {
           await navigator.clipboard.writeText(state.summaryText);
+          flashButtonLabel(copySummaryBtn, 'Copied');
           showToast('Booking summary copied');
         } catch {}
       });
@@ -326,6 +411,7 @@
       if (!email) return;
       try {
         await navigator.clipboard.writeText(email);
+        flashButtonLabel(copyBtn, 'Copied');
         showToast('Copied caleb.grimah@gmail.com');
       } catch {}
     });

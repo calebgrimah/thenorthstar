@@ -75,6 +75,10 @@ html {
   background: var(--surface);
   color: var(--on-surface);
   font-size: 16px;
+  accent-color: var(--primary);
+  caret-color: var(--primary);
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -92,16 +96,26 @@ body {
   overflow-wrap: break-word;
 }
 
-/* Scroll-reveal initial state (progressive enhancement via JS) */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Scroll-reveal initial state (progressive enhancement via JS, <300ms UI budget) */
 .js-reveal-ready [data-reveal="pending"] {
   opacity: 0;
-  transform: translateY(22px) scale(0.985);
+  transform: translateY(10px) scale(0.985);
 }
 
 .js-reveal-ready [data-reveal="visible"] {
   opacity: 1;
   transform: translateY(0) scale(1);
-  transition: opacity 540ms var(--ease-out), transform 540ms var(--ease-out);
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -412,6 +426,11 @@ button {
   transform: scale(0.97);
 }
 
+.btn-secondary-outline.is-swapping {
+  filter: blur(1.5px);
+  opacity: 0.72;
+}
+
 .btn-secondary-outline {
   display: inline-flex;
   align-items: center;
@@ -424,7 +443,7 @@ button {
   color: var(--on-surface);
   font-size: 14px;
   line-height: 20px;
-  transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), transform var(--dur-press) var(--ease-out), filter 160ms ease, opacity 160ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -536,7 +555,7 @@ button {
 .case-modal,
 .booking-modal {
   padding: 0;
-  border: 1px solid var(--border-strong);
+  border: 1px solid transparent;
   border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--on-surface);
@@ -545,17 +564,18 @@ button {
   max-height: calc(100vh - 48px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--shadow-border), var(--shadow-modal);
+  transform-origin: center;
   opacity: 1;
   transform: scale(1) translateY(0);
-  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
 @starting-style {
   .case-modal[open],
   .booking-modal[open] {
     opacity: 0;
-    transform: scale(0.97) translateY(6px);
+    transform: scale(0.96) translateY(6px);
   }
 }
 
@@ -563,6 +583,14 @@ button {
 .booking-modal::backdrop {
   background: rgba(6, 7, 20, 0.62);
   backdrop-filter: blur(4px);
+  transition: opacity 200ms var(--ease-out);
+}
+
+@starting-style {
+  .case-modal[open]::backdrop,
+  .booking-modal[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 .case-modal-box,
@@ -580,16 +608,17 @@ button {
   gap: 16px;
 }
 
-.case-kicker {
-  margin: 0;
-  font-size: 12px;
+.case-meta {
+  margin: 4px 0 0;
+  font-size: 13px;
   color: var(--secondary);
 }
 
 .case-modal-title {
-  margin: 2px 0 0;
-  font-size: 20px;
+  margin: 0;
+  font-size: var(--text-heading);
   font-weight: 400;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--on-surface);
 }
@@ -605,13 +634,19 @@ button {
   background: transparent;
   color: var(--on-surface-variant);
   flex-shrink: 0;
+  transition: border-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), transform var(--dur-press) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .case-modal-close:hover {
     border-color: var(--primary);
+    background: var(--surface-subtle);
     color: var(--on-surface);
   }
+}
+
+.case-modal-close:active {
+  transform: scale(0.95);
 }
 
 .case-modal-overview {
@@ -692,6 +727,18 @@ button {
   background: transparent;
   color: var(--on-surface-variant);
   font-size: 13px;
+  transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .booking-chip:hover {
+    border-color: var(--primary);
+    color: var(--on-surface);
+  }
+}
+
+.booking-chip:active {
+  transform: scale(0.96);
 }
 
 .booking-chip.is-selected {
@@ -710,6 +757,12 @@ button {
   color: var(--on-surface);
   font-family: var(--font-body);
   font-size: 14px;
+  transition: border-color var(--dur-state) var(--ease-out);
+}
+
+.booking-input:focus-visible,
+.booking-textarea:focus-visible {
+  border-color: var(--primary);
 }
 
 .booking-textarea {
@@ -759,7 +812,7 @@ button {
   display: none;
 }
 
-/* Toast */
+/* Toast (interruptible percentage slide + Sonner pause behavior in motion.js) */
 .site-toast {
   position: fixed;
   bottom: 20px;
@@ -771,14 +824,15 @@ button {
   color: var(--surface);
   font-size: 13.5px;
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(calc(100% + 20px)) scale(0.97);
   pointer-events: none;
-  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  transition: opacity 220ms var(--ease-out), transform 300ms var(--ease-out);
 }
 
 .site-toast.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -787,6 +841,7 @@ button {
   }
 }
 
+/* Reduced motion: remove position/scale movement, keep gentle opacity/color cues */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -795,6 +850,13 @@ button {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .js-reveal-ready [data-reveal="pending"],
+  .js-reveal-ready [data-reveal="visible"],
+  .site-toast,
+  .case-modal,
+  .booking-modal {
+    transform: none !important;
   }
 }

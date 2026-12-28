@@ -3,8 +3,8 @@
   <div class="booking-modal-box">
     <div class="case-modal-head">
       <div>
-        <p class="case-kicker">Schedule &amp; Inquiry</p>
         <h3 id="booking-modal-title" class="case-modal-title">Book a Call with Caleb</h3>
+        <p class="case-meta">Intro call, senior role, or architecture advisory</p>
       </div>
       <button type="button" class="case-modal-close" data-close-modal aria-label="Close booking dialog">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
@@ -17,9 +17,9 @@
       <div class="booking-field">
         <span class="booking-label">Topic</span>
         <div class="booking-chips" data-chip-group="topic" role="radiogroup" aria-label="Call topic">
-          <button type="button" class="booking-chip is-selected" data-value="Senior Engineering Role">Senior Role</button>
-          <button type="button" class="booking-chip" data-value="Architecture &amp; Advisory">Architecture &amp; Advisory</button>
-          <button type="button" class="booking-chip" data-value="Product Build">Product Build</button>
+          <button type="button" role="radio" aria-checked="true" class="booking-chip is-selected" data-value="Senior Engineering Role">Senior Role</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="Architecture &amp; Advisory">Architecture &amp; Advisory</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="Product Build">Product Build</button>
         </div>
       </div>
 
@@ -31,10 +31,10 @@
       <div class="booking-field">
         <span class="booking-label">Preferred Time (WAT / UTC+1)</span>
         <div class="booking-chips" data-chip-group="time" role="radiogroup" aria-label="Preferred time">
-          <button type="button" class="booking-chip is-selected" data-value="10:00 WAT">10:00 WAT</button>
-          <button type="button" class="booking-chip" data-value="14:00 WAT">14:00 WAT</button>
-          <button type="button" class="booking-chip" data-value="16:30 WAT">16:30 WAT</button>
-          <button type="button" class="booking-chip" data-value="Flexible">Flexible</button>
+          <button type="button" role="radio" aria-checked="true" class="booking-chip is-selected" data-value="10:00 WAT">10:00 WAT</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="14:00 WAT">14:00 WAT</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="16:30 WAT">16:30 WAT</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="Flexible">Flexible</button>
         </div>
       </div>
 
@@ -54,7 +54,7 @@
         <textarea name="notes" class="booking-textarea" placeholder="Share a quick overview of what you're building or hiring for..."></textarea>
       </label>
 
-      <p id="booking-error" class="booking-error" hidden></p>
+      <p id="booking-error" class="booking-error" role="alert" aria-live="polite" hidden></p>
 
       <div class="case-modal-foot">
         <span class="case-stack">caleb.grimah@gmail.com</span>
