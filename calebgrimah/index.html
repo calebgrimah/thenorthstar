@@ -21,24 +21,93 @@
 {"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Caleb Grimah"},"description":"Senior Software Engineer specializing in full-stack product engineering, React Native, Android, web, backend services, and connected-TV applications.","headline":"Caleb Grimah","url":"https://thenorthstar.tech/calebgrimah/"}</script>
 <!-- End Jekyll SEO tag -->
 <link type="application/atom+xml" rel="alternate" href="https://thenorthstar.tech/feed.xml" title="thenorthstar" /><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <!-- Unified Minimal Typography: Alata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('northstar-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="stylesheet" href="/assets/css/main.css" />
   
   <link rel="stylesheet" href="/assets/css/interior.css" />
   
-</head><body class="site-interior" a="light">
-    <div class="interior-shell"><a class="interior-skip" href="#main-content">Skip to content</a>
-<header class="interior-header">
-  <a class="interior-wordmark" href="/">thenorthstar<span aria-hidden="true">*</span></a>
-  <nav aria-label="Main navigation">
-    <a href="/calebgrimah/" aria-current="page">Portfolio</a>
-    <a href="/journal/">Journal</a>
-    <a href="/calebgrimah/#contact">Contact</a>
-  </nav>
+</head>
+<body class="site-interior">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="site-container">
+    <div class="site-header-inner">
+      <a href="/" aria-label="Caleb Grimah — thenorthstar home" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>thenorthstar</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/#portfolio">Work</a>
+        <a href="/#experience">Experience</a>
+        <a href="/journal/">Journal</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-ghost-btn" id="theme-toggle" aria-label="Toggle color theme" title="Switch light or dark mode">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <nav aria-label="Mobile navigation">
+        <a href="/">Home</a>
+        <a href="/#portfolio">Work</a>
+        <a href="/#experience">Experience</a>
+        <a href="/journal/">Journal</a>
+        <a href="/calebgrimah/">Full Portfolio</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
 </header>
-</div>
-    <main class="page-content" id="main-content" aria-label="Content">
-      <div class="w">
-        <h1>Caleb Grimah</h1>
+
+
+    
+      <main class="site-main" id="main-content" aria-label="Content">
+        <div class="site-container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    
+      <li aria-current="page">Caleb Grimah</li>
+    
+  </ol>
+</nav>
+
+          <h1>Caleb Grimah</h1>
 
 <section class="profile-hero">
   <picture class="portrait">
@@ -56,7 +125,7 @@
       <a href="mailto:caleb.grimah@arcadereality.org">Alternate Email</a>
       <a href="https://github.com/calebgrimah">GitHub</a>
       <a href="https://www.linkedin.com/in/caleb-grimah-8678aa122/">LinkedIn</a>
-      <a href="/assets/docs/CalebGrimahMainMasterResume.pdf">Resume</a>
+      <a href="/assets/docs/CalebGrimahMainRobustResume.pdf">Resume</a>
     </p>
   </div>
 </section>
@@ -77,73 +146,160 @@
   <figure class="project-media project-media--astera">
   <div class="project-media-stage">
     <img class="project-media-main" src="/assets/images/projects/astera-dashboard.webp" alt="Astera brand workspace with campaign budgets, performance charts, and creator activity" width="1200" height="779" loading="lazy" decoding="async" />
+    
     <img class="project-media-detail" src="/assets/images/projects/astera-mobile.webp" alt="Astera creator app showing earnings, campaigns, and available briefs" width="360" height="803" loading="lazy" decoding="async" />
+    
   </div>
-  <figcaption>Brand workspace and creator app design previews · sample data</figcaption>
+  
+  <figcaption>Brand campaign console and creator mobile workspace</figcaption>
+  
 </figure>
 
-  <p>I’m building Astera to connect the full campaign workflow, from a brand’s brief and budget to creator submissions, performance checks, and payouts. Separate brand, creator, and administrative experiences share the same campaign and payment systems.</p>
+  <p>Designed and built end to end as a production multi-platform operating system—spanning a TanStack Start/Vite web workspace, a Kotlin Multiplatform &amp; Compose Multiplatform mobile app, and a Kotlin/Spring Boot WebFlux backend with PostgreSQL, Redis, and Spring AI workflows.</p>
   <ul>
     
-    <li><strong>Campaign operations.</strong> Briefs, eligibility rules, budgets, creator applications, and submission review, with approval and correction workflows.</li>
+    <li><strong>Double-entry ledger &amp; budget control.</strong> Append-only minor-unit financial ledger preventing campaign overspend, separating pending, held, and available creator balances with idempotent Nigerian bank payouts.</li>
     
-    <li><strong>Measurement and money.</strong> Results tracking, campaign spending limits, transaction history, and creator wallets that separate pending earnings from available funds.</li>
+    <li><strong>Performance verification &amp; risk engine.</strong> Time-series metric snapshots distinguishing verified from reported views, paired with fraud signals, submission moderation, and auditable dispute workflows.</li>
     
-    <li><strong>Across platforms.</strong> A React web workspace, React Native mobile application, and administrative tools connected to Kotlin and Spring Boot services.</li>
+    <li><strong>Shared cross-platform architecture.</strong> Kotlin Multiplatform shared business logic and Compose Multiplatform UI for iOS/Android alongside a reactive Spring Boot API and Spring AI studio/copilot services.</li>
     
   </ul>
-  <p class="project-meta">React / React Native / TypeScript / Kotlin / Spring Boot</p>
-  <p><a href="https://astera.africa">Explore Astera <span aria-hidden="true">↗</span></a></p>
+  <p class="project-meta">Kotlin · Spring WebFlux · KMP · TanStack Start · PostgreSQL</p>
+  <p><a href="https://astera.africa">Visit astera.africa <span aria-hidden="true">↗</span></a></p>
 </article>
 
   
-    <article id="omari">
-  <h3>Omari</h3>
-  <figure class="project-media project-media--omari">
+    <article id="expert-insight">
+  <h3>Expert Insight</h3>
+  <figure class="project-media project-media--expert-insight project-media--single">
   <div class="project-media-stage">
-    <img class="project-media-main" src="/assets/images/projects/omari-mobile.webp" alt="Original Omari customer app mockup showing the home screen, business discovery, and delivery updates" width="480" height="958" loading="lazy" decoding="async" />
-    <img class="project-media-detail" src="/assets/images/projects/omari-storefront.webp" alt="Original Omari customer app mockup showing a business storefront, service listings, and appointment booking" width="480" height="958" loading="lazy" decoding="async" />
+    <img class="project-media-main" src="/assets/images/projects/expert-insight-showcase.jpg" alt="Expert Insight work-and-earn marketplace and professional appointment booking interface" width="1200" height="675" loading="lazy" decoding="async" />
+    
   </div>
-  <figcaption>Original customer app mockups · Home and business storefront · sample data</figcaption>
+  
+  <figcaption>Work-and-earn tasks, verified professional directory, and escrowed booking flow</figcaption>
+  
 </figure>
 
-  <p>I’m building Omari around the everyday operations of service and retail businesses. A customer can discover a business, book a service or place an order, while the business manages its catalog, schedule, fulfillment, and reporting from connected tools.</p>
+  <p>Architected around a shared TypeScript domain package (@ei/features) serving React Native (Expo) and React/Vite web surfaces over Supabase (PostgreSQL/PostGIS, RLS, Realtime, Edge Functions) with a contract-compatible Spring Boot scale-up path.</p>
   <ul>
     
-    <li><strong>Business workflows.</strong> Product catalogs, inventory, orders, appointments, reservations, and staff scheduling for different kinds of businesses.</li>
+    <li><strong>Exclusion-constrained scheduling.</strong> Database-level PostgreSQL exclusion constraints, 10-minute slot holds, and idempotent booking creation guarantee zero overlapping appointments under concurrency.</li>
     
-    <li><strong>Connected experiences.</strong> Customer, business, and rider applications connect ordering and bookings with payments, delivery, and operational reporting.</li>
+    <li><strong>Verified escrow &amp; Paystack rails.</strong> Three-layer idempotent Paystack checkout and Transfers, server-authoritative point bundles, per-task/per-appointment escrow accounts, and automated reconciliation.</li>
     
-    <li><strong>Shared foundations.</strong> Kotlin Multiplatform and Compose Multiplatform applications, React web and administrative interfaces, and Kotlin/Spring Boot backend services.</li>
+    <li><strong>Offline-first evidence &amp; safety.</strong> In-app geo-tagged capture with SHA-256 hashing, mock-location rejection, customer OTP/QR handshakes, masked chat, and SOS alerting for local jobs.</li>
     
   </ul>
-  <p class="project-meta">Kotlin Multiplatform / Compose Multiplatform / React / Spring Boot</p>
-  <p><a href="mailto:caleb.grimah@gmail.com?subject=Omari%20project">Ask me about Omari <span aria-hidden="true">↗</span></a></p>
+  <p class="project-meta">TypeScript · React Native · Supabase · PostGIS · Paystack · Spring Boot</p>
+  <p><a href="https://expertinsight.app">Visit expertinsight.app <span aria-hidden="true">↗</span></a></p>
+</article>
+
+  
+    <article id="vesper">
+  <h3>Vesper — Endeavor Streaming</h3>
+  <figure class="project-media project-media--vesper project-media--single">
+  <div class="project-media-stage">
+    <img class="project-media-main" src="/assets/images/projects/vesper-streaming-showcase.jpg" alt="Vesper multi-screen video streaming interface across connected TV and mobile" width="1200" height="675" loading="lazy" decoding="async" />
+    
+  </div>
+  
+  <figcaption>Cross-platform live and on-demand streaming across Web, Mobile, and Smart TVs</figcaption>
+  
+</figure>
+
+  <p>Built reusable React and React Native components, playback-state sync, session management, interruption recovery, and directional navigation optimized for large screens and resource-constrained TV hardware.</p>
+  <ul>
+    
+    <li><strong>Live &amp; VOD playback reliability.</strong> Implemented playback-state sync, stream availability updates, buffering recovery, and lifecycle handling across diverse networks and devices.</li>
+    
+    <li><strong>Smart-TV navigation &amp; performance.</strong> Built directional focus management, remote-control input flows, and rendering optimizations for memory-constrained television hardware.</li>
+    
+    <li><strong>Real-time entitlements UI.</strong> Reflected playback progress, content availability, auth state, and subscription entitlements without full screen reloads.</li>
+    
+  </ul>
+  <p class="project-meta">React · React Native · TypeScript · REST APIs</p>
+  <p><a href="https://www.endeavorstreaming.com/platform/">Explore Vesper Platform <span aria-hidden="true">↗</span></a></p>
+</article>
+
+  
+    <article id="ehealth-suite">
+  <h3>Healthcare Suite — eHealth Africa</h3>
+  <figure class="project-media project-media--ehealth-suite project-media--single">
+  <div class="project-media-stage">
+    <img class="project-media-main" src="/assets/images/projects/ehealth-suite-showcase.jpg" alt="Digital healthcare mobile and web suite for patient appointments and clinical care" width="1200" height="675" loading="lazy" decoding="async" />
+    
+  </div>
+  
+  <figcaption>Patient engagement, clinical EMR, pharmacy, lab, and telehealth workflows</figcaption>
+  
+</figure>
+
+  <p>Delivered cross-platform apps (Health-Mate, EHACare, GetCare, EHA Clinics) in React, React Native, Flutter, and native Android backed by Node.js/Express and Spring Boot APIs with Redis caching and RabbitMQ messaging.</p>
+  <ul>
+    
+    <li><strong>Offline-first clinical workflows.</strong> Built local data persistence and synchronization so clinical and field teams operate reliably in low-connectivity environments.</li>
+    
+    <li><strong>Concurrent backend reliability.</strong> Used Redis caching and RabbitMQ async messaging on Google Cloud to cut repeated SQL queries and improve API responsiveness under load.</li>
+    
+    <li><strong>Full patient lifecycle.</strong> Shipped appointments, medical records, lab diagnostics, pharmaceutical ordering, telehealth, and integrated payment flows.</li>
+    
+  </ul>
+  <p class="project-meta">React Native · Node.js · Spring Boot · Redis · RabbitMQ</p>
+  <p><a href="https://getcare.eha.ng/">Explore GetCare <span aria-hidden="true">↗</span></a></p>
 </article>
 
   
     <article id="arcadereality">
-  <h3>ArcadeReality</h3>
+  <h3>Arcade Reality</h3>
   <figure class="project-media project-media--arcadereality">
   <div class="project-media-stage">
-    <img class="project-media-main" src="/assets/images/projects/arcadereality-desktop.webp" alt="ArcadeReality engineering studio website showing its service introduction and interactive code presentation" width="1200" height="833" loading="lazy" decoding="async" />
-    <img class="project-media-detail" src="/assets/images/projects/arcadereality-mobile.webp" alt="Mobile view of the ArcadeReality engineering studio homepage" width="320" height="693" loading="lazy" decoding="async" />
+    <img class="project-media-main" src="/assets/images/projects/arcadereality-desktop.webp" alt="ArcadeReality platform and engineering studio desktop interface" width="1200" height="833" loading="lazy" decoding="async" />
+    
+    <img class="project-media-detail" src="/assets/images/projects/arcadereality-mobile.webp" alt="Mobile view of the ArcadeReality interface" width="320" height="693" loading="lazy" decoding="async" />
+    
   </div>
-  <figcaption>Desktop and mobile previews of the live ArcadeReality website</figcaption>
+  
+  <figcaption>Desktop and mobile views of Arcade Reality</figcaption>
+  
 </figure>
 
-  <p>I built ArcadeReality’s public website to give the engineering studio a clear home for its services, work, and technical perspective. Visitors can explore engagement options, read case studies for Astera, Omari, and MakersMark, browse engineering articles, and outline a project through a structured inquiry form.</p>
+  <p>Built across frontend, backend, APIs, PostgreSQL data models, Redis caching, authentication, and deployment with structured project inquiry flows and technical case studies.</p>
   <ul>
     
-    <li><strong>Studio capabilities.</strong> Six engagement tracks covering product engineering, infrastructure, AI systems, security, legacy modernization, and platform development, alongside the studio’s delivery process.</li>
+    <li><strong>Shared project workspaces.</strong> Creator discovery, structured applications, milestone tracking, asset management, and deliverable review workflows.</li>
     
-    <li><strong>Work and technical writing.</strong> Product case studies and engineering articles covering architecture, Kotlin Multiplatform, commerce systems, payments, and integrations.</li>
-    
-    <li><strong>Responsive project discovery.</strong> Desktop and mobile layouts, an interactive code presentation, and an inquiry form that collects the engagement track, budget range, timeline, project brief, and optional attachment.</li>
+    <li><strong>Role-based administration.</strong> Team permissions, real-time notifications, and structured client onboarding with project brief and scope collection.</li>
     
   </ul>
-  <p class="project-meta">Responsive web / Case studies / Technical publishing / Project inquiries</p>
-  <p><a href="https://arcadereality.org">Visit ArcadeReality <span aria-hidden="true">↗</span></a></p>
+  <p class="project-meta">Next.js · React · TypeScript · Node.js · PostgreSQL · Redis</p>
+  <p><a href="https://arcadereality.org">Visit arcadereality.org <span aria-hidden="true">↗</span></a></p>
+</article>
+
+  
+    <article id="udongo-bioconnect">
+  <h3>Udongo &amp; BioConnect</h3>
+  <figure class="project-media project-media--udongo-bioconnect project-media--single">
+  <div class="project-media-stage">
+    <img class="project-media-main" src="/assets/images/projects/udongo-bioconnect-showcase.jpg" alt="Udongo offline-first field sync and BioConnect biometric fingerprint verification mobile interfaces" width="1200" height="675" loading="lazy" decoding="async" />
+    
+  </div>
+  
+  <figcaption>Biometric verification and offline-first Android field sync interfaces</figcaption>
+  
+</figure>
+
+  <p>Engineered resilient local persistence, queued submissions with automatic retries, and asynchronous biometric capture, matching, and identity verification pipelines for constrained devices and intermittent networks.</p>
+  <ul>
+    
+    <li><strong>Zero-loss field synchronization.</strong> Local persistence, field-form validation, queued retries, and payload tracing for agricultural extension agents in low-connectivity regions.</li>
+    
+    <li><strong>Biometric identity verification.</strong> Integrated Neurotechnology fingerprint SDKs with Java/Spring Boot REST APIs, RBAC permissions, and traceable async verification results.</li>
+    
+  </ul>
+  <p class="project-meta">Kotlin · Java · Android SDK · Spring Boot · Neurotechnology SDK</p>
+  <p><a href="https://biosec.com.ng/">Learn more <span aria-hidden="true">↗</span></a></p>
 </article>
 
   
@@ -286,7 +442,7 @@ Remote, October 2024 - Present</p>
 
 <h2 id="profile">Profile</h2>
 
-<p>I am a senior software engineer with 7+ years of experience building production web, mobile, backend, and connected-TV applications, with expertise across Kotlin, Java, React Native, React, Flutter, TypeScript, Node.js, and Spring Boot. I have worked across streaming, healthcare, e-commerce, offline-first systems, and biometric integrations.</p>
+<p>I am a senior software engineer with 8+ years of experience building production web, mobile, backend, and connected-TV applications, with expertise across TypeScript, Kotlin, Java, React, Next.js, React Native, Flutter, Node.js, Spring Boot, and PostgreSQL. I have worked across streaming, healthcare, creator marketplaces, offline-first systems, and biometric integrations.</p>
 
 <p>I work primarily with Kotlin, Kotlin Multiplatform, Java, JavaScript, TypeScript, React, React Native, Flutter, Node.js, Express, Spring Boot, REST APIs, and database-backed systems. I care about maintainable implementation, performance, reviewable architecture, testing, and practical delivery across real product constraints.</p>
 
@@ -309,10 +465,12 @@ Remote, October 2024 - Present</p>
 
 <h2 id="technical-focus">Technical focus</h2>
 
-<p><strong>Languages:</strong> Kotlin, Java, JavaScript, TypeScript, Python, HTML, CSS<br />
-<strong>Mobile:</strong> React Native, native Android, Kotlin Multiplatform, Flutter<br />
-<strong>Web and backend:</strong> React, Node.js, Express, Spring Boot, REST APIs, database-backed services<br />
-<strong>Engineering:</strong> full-stack development, cross-platform development, offline-first architecture, responsive design, performance optimization, testing, debugging, code review, API integration, technical mentoring, AI-assisted development</p>
+<p><strong>Languages:</strong> TypeScript, JavaScript, Kotlin, Java, Dart, Go, SQL, Python<br />
+<strong>Frontend &amp; Mobile:</strong> React, Next.js, TanStack Start, React Native, Flutter, Android SDK, Jetpack Compose, Kotlin Multiplatform, Tailwind CSS<br />
+<strong>Backend &amp; Data:</strong> Node.js, Express, Spring Boot, Spring WebFlux, Ktor, GraphQL, REST APIs, WebSockets, PostgreSQL, PostGIS, MySQL, MongoDB, Redis, RabbitMQ, Supabase<br />
+<strong>System Design &amp; Algorithms:</strong> Distributed systems, modular monoliths, event-driven architecture, double-entry financial ledgers, RBAC &amp; entitlements, offline-first sync, caching &amp; sharding, graphs &amp; trees, dynamic programming, hashing &amp; indexing, concurrency &amp; locking, SQL query tuning<br />
+<strong>Testing, Observability &amp; DevOps:</strong> Jest, React Testing Library, Playwright, JUnit, Sentry, OpenTelemetry, Prometheus, Docker, Kubernetes, GitHub Actions, CI/CD, Google Cloud, Spring AI, coding agents &amp; RAG<br />
+<strong>Leadership &amp; Collaboration:</strong> Technical mentoring, code reviews, architecture RFCs &amp; PRDs, cross-functional collaboration (product, design, QA, clinical), incident triage &amp; root-cause analysis, 0→1 founder product delivery, remote/async execution</p>
 
 <h2 id="how-i-work">How I Work</h2>
 
@@ -336,16 +494,103 @@ Madonna University, Rivers, Nigeria</p>
   <li>Alternate email: <a href="mailto:caleb.grimah@arcadereality.org">caleb.grimah@arcadereality.org</a></li>
   <li>GitHub: <a href="https://github.com/calebgrimah">@calebgrimah</a></li>
   <li>LinkedIn: <a href="https://www.linkedin.com/in/caleb-grimah-8678aa122/">Caleb Grimah</a></li>
-  <li>Resume: <a href="/assets/docs/CalebGrimahMainMasterResume.pdf">Download PDF</a></li>
+  <li>Resume: <a href="/assets/docs/CalebGrimahMainRobustResume.pdf">Download PDF</a></li>
 </ul>
 
+        </div>
+      </main>
+    
+
+    <div class="site-container">
+  <footer class="home-subfooter">
+    <span>© 2026 Caleb Grimah · Abuja, Nigeria</span>
+    <div class="subfooter-links">
+      <a href="https://github.com/calebgrimah" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/caleb-grimah-8678aa122/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://x.com/lamar_grimah" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="/journal/">Journal</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+  </footer>
+</div>
+
+    <!-- Shared Functional Book A Call Modal -->
+<dialog id="booking-modal" class="booking-modal" aria-labelledby="booking-modal-title">
+  <div class="booking-modal-box">
+    <div class="case-modal-head">
+      <div>
+        <h3 id="booking-modal-title" class="case-modal-title">Book a Call with Caleb</h3>
+        <p class="case-meta">Intro call, senior role, or architecture advisory</p>
       </div>
-    </main>
-    <div class="interior-shell"><footer class="interior-footer">
-  <a href="/">Caleb Grimah · thenorthstar</a>
-  <div><a href="https://github.com/calebgrimah">GitHub</a><a href="/feed.xml">RSS</a></div>
-</footer>
-</div><script src="/assets/js/motion.js" defer></script>
+      <button type="button" class="case-modal-close" data-close-modal aria-label="Close booking dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <form id="booking-form" class="booking-form" novalidate>
+      <div class="booking-field">
+        <span class="booking-label">Topic</span>
+        <div class="booking-chips" data-chip-group="topic" role="radiogroup" aria-label="Call topic">
+          <button type="button" role="radio" aria-checked="true" class="booking-chip is-selected" data-value="Senior Engineering Role">Senior Role</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="Architecture &amp; Advisory">Architecture &amp; Advisory</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="Product Build">Product Build</button>
+        </div>
+      </div>
+
+      <div class="booking-field">
+        <span class="booking-label">Preferred Day</span>
+        <div class="booking-chips" id="booking-day-chips" data-chip-group="day" role="radiogroup" aria-label="Preferred day"></div>
+      </div>
+
+      <div class="booking-field">
+        <span class="booking-label">Preferred Time (WAT / UTC+1)</span>
+        <div class="booking-chips" data-chip-group="time" role="radiogroup" aria-label="Preferred time">
+          <button type="button" role="radio" aria-checked="true" class="booking-chip is-selected" data-value="10:00 WAT">10:00 WAT</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="14:00 WAT">14:00 WAT</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="16:30 WAT">16:30 WAT</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="Flexible">Flexible</button>
+        </div>
+      </div>
+
+      <div class="booking-row">
+        <label class="booking-field">
+          <span class="booking-label">Your Name</span>
+          <input type="text" name="name" class="booking-input" placeholder="Ada Obi" required autocomplete="name" />
+        </label>
+        <label class="booking-field">
+          <span class="booking-label">Work Email</span>
+          <input type="email" name="email" class="booking-input" placeholder="ada@company.com" required autocomplete="email" />
+        </label>
+      </div>
+
+      <label class="booking-field">
+        <span class="booking-label">Brief Note (Role, Scope, or Links)</span>
+        <textarea name="notes" class="booking-textarea" placeholder="Share a quick overview of what you're building or hiring for..."></textarea>
+      </label>
+
+      <p id="booking-error" class="booking-error" role="alert" aria-live="polite" hidden></p>
+
+      <div class="case-modal-foot">
+        <span class="case-stack">caleb.grimah@gmail.com</span>
+        <button type="submit" class="btn-primary">Confirm Call Request</button>
+      </div>
+    </form>
+
+    <div id="booking-confirmed" class="booking-confirmed" hidden>
+      <div class="booking-summary-card" id="booking-summary-card"></div>
+      <div class="booking-confirmed-actions">
+        <a id="booking-mailto-link" href="mailto:caleb.grimah@gmail.com" class="btn-primary">Send via Email ↗</a>
+        <button type="button" id="booking-ics-btn" class="btn-secondary-outline">Download .ics Invite</button>
+        <button type="button" id="booking-copy-btn" class="btn-secondary-outline">Copy Summary</button>
+        <button type="button" id="booking-reset-btn" class="text-link">Edit details</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+    <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div><script src="/assets/js/motion.js" defer></script>
 
     
   </body>

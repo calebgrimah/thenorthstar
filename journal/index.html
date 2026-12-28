@@ -21,53 +21,215 @@
 {"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Caleb Grimah"},"description":"Notes on software, problem solving, and learning by Caleb Grimah.","headline":"Journal","url":"https://thenorthstar.tech/journal/"}</script>
 <!-- End Jekyll SEO tag -->
 <link type="application/atom+xml" rel="alternate" href="https://thenorthstar.tech/feed.xml" title="thenorthstar" /><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <!-- Unified Minimal Typography: Alata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('northstar-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="stylesheet" href="/assets/css/main.css" />
   
   <link rel="stylesheet" href="/assets/css/interior.css" />
   
-</head><body class="site-interior" a="light">
-    <div class="interior-shell"><a class="interior-skip" href="#main-content">Skip to content</a>
-<header class="interior-header">
-  <a class="interior-wordmark" href="/">thenorthstar<span aria-hidden="true">*</span></a>
-  <nav aria-label="Main navigation">
-    <a href="/calebgrimah/">Portfolio</a>
-    <a href="/journal/" aria-current="page">Journal</a>
-    <a href="/calebgrimah/#contact">Contact</a>
-  </nav>
+</head>
+<body class="site-interior">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="site-container">
+    <div class="site-header-inner">
+      <a href="/" aria-label="Caleb Grimah — thenorthstar home" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>thenorthstar</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/#portfolio">Work</a>
+        <a href="/#experience">Experience</a>
+        <a href="/journal/" aria-current="page" class="is-active">Journal</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-ghost-btn" id="theme-toggle" aria-label="Toggle color theme" title="Switch light or dark mode">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <nav aria-label="Mobile navigation">
+        <a href="/">Home</a>
+        <a href="/#portfolio">Work</a>
+        <a href="/#experience">Experience</a>
+        <a href="/journal/">Journal</a>
+        <a href="/calebgrimah/">Full Portfolio</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
 </header>
-</div>
-    <main class="page-content" id="main-content" aria-label="Content">
-      <div class="w">
-        <h1>Journal</h1>
-<p class="archive-intro">Notes on software, problem solving, and learning along the way.</p>
+
+
+    
+      <main class="site-main" id="main-content" aria-label="Content">
+        <div class="site-container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    
+      <li aria-current="page">Journal</li>
+    
+  </ol>
+</nav>
+
+          <header class="interior-head">
+  <h1>Journal</h1>
+  <p class="archive-intro">Notes on software engineering, problem solving, and lessons from production.</p>
+</header>
+
+
 
 
 <div class="journal-archive">
   
   
   <article class="journal-entry">
-    <time datetime="2022-04-16T00:00:00+00:00">April 16, 2022</time>
-    <h2><a href="/problem-solving/2022/04/16/the-problem-solving-process.html">The problem-solving process</a></h2>
+    <div class="journal-entry-head">
+      <h2><a href="/problem-solving/2022/04/16/the-problem-solving-process.html">The problem-solving process</a></h2>
+      <time class="tabular-nums" datetime="2022-04-16T00:00:00+00:00">Apr 16, 2022</time>
+    </div>
     <p>A practical approach to programming problems, from making a plan and breaking things down to experimenting and knowing when to take a break.</p>
-    <a href="/problem-solving/2022/04/16/the-problem-solving-process.html">Read article <span aria-hidden="true">↗</span><span class="sr-only">: The problem-solving process</span></a>
   </article>
   
   <article class="journal-entry">
-    <time datetime="2022-04-15T00:00:00+00:00">April 15, 2022</time>
-    <h2><a href="/intro/2022/04/15/intro.html">What This Blog Is</a></h2>
+    <div class="journal-entry-head">
+      <h2><a href="/intro/2022/04/15/intro.html">What This Blog Is</a></h2>
+      <time class="tabular-nums" datetime="2022-04-15T00:00:00+00:00">Apr 15, 2022</time>
+    </div>
     <p>Why I started this journal — a place to make sense of what I learn, keep useful notes, and share ideas about software and life.</p>
-    <a href="/intro/2022/04/15/intro.html">Read article <span aria-hidden="true">↗</span><span class="sr-only">: What This Blog Is</span></a>
   </article>
   
 </div>
 
+        </div>
+      </main>
+    
+
+    <div class="site-container">
+  <footer class="home-subfooter">
+    <span>© 2026 Caleb Grimah · Abuja, Nigeria</span>
+    <div class="subfooter-links">
+      <a href="https://github.com/calebgrimah" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/caleb-grimah-8678aa122/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://x.com/lamar_grimah" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="/journal/">Journal</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+  </footer>
+</div>
+
+    <!-- Shared Functional Book A Call Modal -->
+<dialog id="booking-modal" class="booking-modal" aria-labelledby="booking-modal-title">
+  <div class="booking-modal-box">
+    <div class="case-modal-head">
+      <div>
+        <h3 id="booking-modal-title" class="case-modal-title">Book a Call with Caleb</h3>
+        <p class="case-meta">Intro call, senior role, or architecture advisory</p>
       </div>
-    </main>
-    <div class="interior-shell"><footer class="interior-footer">
-  <a href="/">Caleb Grimah · thenorthstar</a>
-  <div><a href="https://github.com/calebgrimah">GitHub</a><a href="/feed.xml">RSS</a></div>
-</footer>
-</div><script src="/assets/js/motion.js" defer></script>
+      <button type="button" class="case-modal-close" data-close-modal aria-label="Close booking dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <form id="booking-form" class="booking-form" novalidate>
+      <div class="booking-field">
+        <span class="booking-label">Topic</span>
+        <div class="booking-chips" data-chip-group="topic" role="radiogroup" aria-label="Call topic">
+          <button type="button" role="radio" aria-checked="true" class="booking-chip is-selected" data-value="Senior Engineering Role">Senior Role</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="Architecture &amp; Advisory">Architecture &amp; Advisory</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="Product Build">Product Build</button>
+        </div>
+      </div>
+
+      <div class="booking-field">
+        <span class="booking-label">Preferred Day</span>
+        <div class="booking-chips" id="booking-day-chips" data-chip-group="day" role="radiogroup" aria-label="Preferred day"></div>
+      </div>
+
+      <div class="booking-field">
+        <span class="booking-label">Preferred Time (WAT / UTC+1)</span>
+        <div class="booking-chips" data-chip-group="time" role="radiogroup" aria-label="Preferred time">
+          <button type="button" role="radio" aria-checked="true" class="booking-chip is-selected" data-value="10:00 WAT">10:00 WAT</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="14:00 WAT">14:00 WAT</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="16:30 WAT">16:30 WAT</button>
+          <button type="button" role="radio" aria-checked="false" class="booking-chip" data-value="Flexible">Flexible</button>
+        </div>
+      </div>
+
+      <div class="booking-row">
+        <label class="booking-field">
+          <span class="booking-label">Your Name</span>
+          <input type="text" name="name" class="booking-input" placeholder="Ada Obi" required autocomplete="name" />
+        </label>
+        <label class="booking-field">
+          <span class="booking-label">Work Email</span>
+          <input type="email" name="email" class="booking-input" placeholder="ada@company.com" required autocomplete="email" />
+        </label>
+      </div>
+
+      <label class="booking-field">
+        <span class="booking-label">Brief Note (Role, Scope, or Links)</span>
+        <textarea name="notes" class="booking-textarea" placeholder="Share a quick overview of what you're building or hiring for..."></textarea>
+      </label>
+
+      <p id="booking-error" class="booking-error" role="alert" aria-live="polite" hidden></p>
+
+      <div class="case-modal-foot">
+        <span class="case-stack">caleb.grimah@gmail.com</span>
+        <button type="submit" class="btn-primary">Confirm Call Request</button>
+      </div>
+    </form>
+
+    <div id="booking-confirmed" class="booking-confirmed" hidden>
+      <div class="booking-summary-card" id="booking-summary-card"></div>
+      <div class="booking-confirmed-actions">
+        <a id="booking-mailto-link" href="mailto:caleb.grimah@gmail.com" class="btn-primary">Send via Email ↗</a>
+        <button type="button" id="booking-ics-btn" class="btn-secondary-outline">Download .ics Invite</button>
+        <button type="button" id="booking-copy-btn" class="btn-secondary-outline">Copy Summary</button>
+        <button type="button" id="booking-reset-btn" class="text-link">Edit details</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+    <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div><script src="/assets/js/motion.js" defer></script>
 
     
   </body>
