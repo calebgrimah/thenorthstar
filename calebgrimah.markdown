@@ -171,7 +171,7 @@ Built and maintained full-stack business applications spanning frontend, backend
 
 ## Profile
 
-I am a senior software engineer with 7+ years of experience building production web, mobile, backend, and connected-TV applications, with expertise across Kotlin, Java, React Native, React, Flutter, TypeScript, Node.js, and Spring Boot. I have worked across streaming, healthcare, e-commerce, offline-first systems, and biometric integrations.
+I am a senior software engineer with 8+ years of experience building production web, mobile, backend, and connected-TV applications, with expertise across TypeScript, Kotlin, Java, React, Next.js, React Native, Flutter, Node.js, Spring Boot, and PostgreSQL. I have worked across streaming, healthcare, creator marketplaces, offline-first systems, and biometric integrations.
 
 I work primarily with Kotlin, Kotlin Multiplatform, Java, JavaScript, TypeScript, React, React Native, Flutter, Node.js, Express, Spring Boot, REST APIs, and database-backed systems. I care about maintainable implementation, performance, reviewable architecture, testing, and practical delivery across real product constraints.
 
@@ -195,10 +195,12 @@ I also use AI-assisted engineering workflows for code exploration, refactoring, 
 
 ## Technical focus {#technical-focus}
 
-**Languages:** Kotlin, Java, JavaScript, TypeScript, Python, HTML, CSS  
-**Mobile:** React Native, native Android, Kotlin Multiplatform, Flutter  
-**Web and backend:** React, Node.js, Express, Spring Boot, REST APIs, database-backed services  
-**Engineering:** full-stack development, cross-platform development, offline-first architecture, responsive design, performance optimization, testing, debugging, code review, API integration, technical mentoring, AI-assisted development
+**Languages:** TypeScript, JavaScript, Kotlin, Java, Dart, Go, SQL, Python  
+**Frontend & Mobile:** React, Next.js, TanStack Start, React Native, Flutter, Android SDK, Jetpack Compose, Kotlin Multiplatform, Tailwind CSS  
+**Backend & Data:** Node.js, Express, Spring Boot, Spring WebFlux, Ktor, GraphQL, REST APIs, WebSockets, PostgreSQL, PostGIS, MySQL, MongoDB, Redis, RabbitMQ, Supabase  
+**System Design & Algorithms:** Distributed systems, modular monoliths, event-driven architecture, double-entry financial ledgers, RBAC & entitlements, offline-first sync, caching & sharding, graphs & trees, dynamic programming, hashing & indexing, concurrency & locking, SQL query tuning  
+**Testing, Observability & DevOps:** Jest, React Testing Library, Playwright, JUnit, Sentry, OpenTelemetry, Prometheus, Docker, Kubernetes, GitHub Actions, CI/CD, Google Cloud, Spring AI, coding agents & RAG  
+**Leadership & Collaboration:** Technical mentoring, code reviews, architecture RFCs & PRDs, cross-functional collaboration (product, design, QA, clinical), incident triage & root-cause analysis, 0→1 founder product delivery, remote/async execution
 
 ## How I Work
 
@@ -221,4 +223,4 @@ For engineering roles, product work, consulting, or technical collaboration:
 - Alternate email: [caleb.grimah@arcadereality.org](mailto:caleb.grimah@arcadereality.org)
 - GitHub: [@calebgrimah](https://github.com/calebgrimah)
 - LinkedIn: [Caleb Grimah](https://www.linkedin.com/in/caleb-grimah-8678aa122/)
-- Resume: [Download PDF]({{ '/assets/docs/CalebGrimahMainMasterResume.pdf' | relative_url }})
+- Resume: [Download PDF]({{ '/assets/docs/CalebGrimahMainRobustResume.pdf' | relative_url }})

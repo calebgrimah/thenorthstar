@@ -1,5 +1,10 @@
 - id: astera
   title: Astera
+  subtitle: African Creator Performance Marketplace
+  category: founder
+  category_label: Founder · Production System
+  metric: Web · iOS · Android
+  featured: true
   image: /assets/images/projects/astera-dashboard.webp
   image_alt: Astera brand workspace with campaign budgets, performance charts, and creator activity
   image_width: 1200
@@ -8,62 +13,141 @@
   detail_image_alt: Astera creator app showing earnings, campaigns, and available briefs
   detail_image_width: 360
   detail_image_height: 803
-  image_caption: Brand workspace and creator app design previews · sample data
+  image_caption: Brand campaign console and creator mobile workspace
   url: https://astera.africa
-  link_text: Explore Astera
-  summary: A creator-marketing platform connecting brands and creators in Nigeria. Campaign briefs, content review, results tracking, and payments in one workspace.
-  overview: I’m building Astera to connect the full campaign workflow, from a brand’s brief and budget to creator submissions, performance checks, and payouts. Separate brand, creator, and administrative experiences share the same campaign and payment systems.
-  stack: React / React Native / TypeScript / Kotlin / Spring Boot
+  link_text: Visit astera.africa
+  summary: Performance marketing infrastructure for Africa's creator economy. Connects brands and creators with prepaid campaign budgets, verified performance tracking, double-entry ledger accounting, and automated Nigerian bank payouts.
+  overview: Designed and built end to end as a production multi-platform operating system—spanning a TanStack Start/Vite web workspace, a Kotlin Multiplatform & Compose Multiplatform mobile app, and a Kotlin/Spring Boot WebFlux backend with PostgreSQL, Redis, and Spring AI workflows.
+  stack: Kotlin · Spring WebFlux · KMP · TanStack Start · PostgreSQL
   highlights:
-    - label: Campaign operations
-      text: Briefs, eligibility rules, budgets, creator applications, and submission review, with approval and correction workflows.
-    - label: Measurement and money
-      text: Results tracking, campaign spending limits, transaction history, and creator wallets that separate pending earnings from available funds.
-    - label: Across platforms
-      text: A React web workspace, React Native mobile application, and administrative tools connected to Kotlin and Spring Boot services.
-- id: omari
-  title: Omari
-  image: /assets/images/projects/omari-mobile.webp
-  image_alt: Original Omari customer app mockup showing the home screen, business discovery, and delivery updates
-  image_width: 480
-  image_height: 958
-  detail_image: /assets/images/projects/omari-storefront.webp
-  detail_image_alt: Original Omari customer app mockup showing a business storefront, service listings, and appointment booking
-  detail_image_width: 480
-  detail_image_height: 958
-  image_caption: Original customer app mockups · Home and business storefront · sample data
-  link_text: Ask me about Omari
-  url: mailto:caleb.grimah@gmail.com?subject=Omari%20project
-  summary: A platform for Nigerian businesses, bringing bookings, commerce, payments, delivery, and analytics together across customer, business, and rider experiences.
-  overview: I’m building Omari around the everyday operations of service and retail businesses. A customer can discover a business, book a service or place an order, while the business manages its catalog, schedule, fulfillment, and reporting from connected tools.
-  stack: Kotlin Multiplatform / Compose Multiplatform / React / Spring Boot
+    - label: Double-entry ledger & budget control
+      text: Append-only minor-unit financial ledger preventing campaign overspend, separating pending, held, and available creator balances with idempotent Nigerian bank payouts.
+    - label: Performance verification & risk engine
+      text: Time-series metric snapshots distinguishing verified from reported views, paired with fraud signals, submission moderation, and auditable dispute workflows.
+    - label: Shared cross-platform architecture
+      text: Kotlin Multiplatform shared business logic and Compose Multiplatform UI for iOS/Android alongside a reactive Spring Boot API and Spring AI studio/copilot services.
+
+- id: expert-insight
+  title: Expert Insight
+  subtitle: Work-and-Earn & Professional Services Platform
+  category: founder
+  category_label: Founder · Production System
+  metric: Active Build · Escrow
+  featured: true
+  image: /assets/images/projects/expert-insight-showcase.jpg
+  image_alt: Expert Insight work-and-earn marketplace and professional appointment booking interface
+  image_width: 1200
+  image_height: 675
+  image_caption: Work-and-earn tasks, verified professional directory, and escrowed booking flow
+  url: https://expertinsight.app
+  link_text: Visit expertinsight.app
+  summary: Production work-and-earn marketplace and professional services booking platform currently in active build—powered by a 1:1 backed points economy, per-task escrow, and Paystack settlements.
+  overview: Architected around a shared TypeScript domain package (@ei/features) serving React Native (Expo) and React/Vite web surfaces over Supabase (PostgreSQL/PostGIS, RLS, Realtime, Edge Functions) with a contract-compatible Spring Boot scale-up path.
+  stack: TypeScript · React Native · Supabase · PostGIS · Paystack · Spring Boot
   highlights:
-    - label: Business workflows
-      text: Product catalogs, inventory, orders, appointments, reservations, and staff scheduling for different kinds of businesses.
-    - label: Connected experiences
-      text: Customer, business, and rider applications connect ordering and bookings with payments, delivery, and operational reporting.
-    - label: Shared foundations
-      text: Kotlin Multiplatform and Compose Multiplatform applications, React web and administrative interfaces, and Kotlin/Spring Boot backend services.
+    - label: Exclusion-constrained scheduling
+      text: Database-level PostgreSQL exclusion constraints, 10-minute slot holds, and idempotent booking creation guarantee zero overlapping appointments under concurrency.
+    - label: Verified escrow & Paystack rails
+      text: Three-layer idempotent Paystack checkout and Transfers, server-authoritative point bundles, per-task/per-appointment escrow accounts, and automated reconciliation.
+    - label: Offline-first evidence & safety
+      text: In-app geo-tagged capture with SHA-256 hashing, mock-location rejection, customer OTP/QR handshakes, masked chat, and SOS alerting for local jobs.
+
+- id: vesper
+  title: Vesper — Endeavor Streaming
+  subtitle: Direct-to-Consumer Live & VOD Streaming
+  category: streaming
+  category_label: Streaming & Connected TV
+  metric: 5 Device Classes
+  featured: false
+  image: /assets/images/projects/vesper-streaming-showcase.jpg
+  image_alt: Vesper multi-screen video streaming interface across connected TV and mobile
+  image_width: 1200
+  image_height: 675
+  image_caption: Cross-platform live and on-demand streaming across Web, Mobile, and Smart TVs
+  url: https://www.endeavorstreaming.com/platform/
+  link_text: Explore Vesper Platform
+  summary: Production live and on-demand streaming applications across web, Android, iOS, Smart TVs, and connected-TV platforms with real-time playback state, entitlements, and remote-control focus navigation.
+  overview: Built reusable React and React Native components, playback-state sync, session management, interruption recovery, and directional navigation optimized for large screens and resource-constrained TV hardware.
+  stack: React · React Native · TypeScript · REST APIs
+  highlights:
+    - label: Live & VOD playback reliability
+      text: Implemented playback-state sync, stream availability updates, buffering recovery, and lifecycle handling across diverse networks and devices.
+    - label: Smart-TV navigation & performance
+      text: Built directional focus management, remote-control input flows, and rendering optimizations for memory-constrained television hardware.
+    - label: Real-time entitlements UI
+      text: Reflected playback progress, content availability, auth state, and subscription entitlements without full screen reloads.
+
+- id: ehealth-suite
+  title: Healthcare Suite — eHealth Africa
+  subtitle: EHACare, Health-Mate & GetCare
+  category: healthcare
+  category_label: Healthcare & Offline Sync
+  metric: Web · Android · iOS
+  featured: false
+  image: /assets/images/projects/ehealth-suite-showcase.jpg
+  image_alt: Digital healthcare mobile and web suite for patient appointments and clinical care
+  image_width: 1200
+  image_height: 675
+  image_caption: Patient engagement, clinical EMR, pharmacy, lab, and telehealth workflows
+  url: https://getcare.eha.ng/
+  link_text: Explore GetCare
+  summary: End-to-end digital healthcare ecosystem covering electronic medical records, appointments, telehealth, pharmacy, laboratory orders, memberships, and payments across web, mobile, and backend services.
+  overview: Delivered cross-platform apps (Health-Mate, EHACare, GetCare, EHA Clinics) in React, React Native, Flutter, and native Android backed by Node.js/Express and Spring Boot APIs with Redis caching and RabbitMQ messaging.
+  stack: React Native · Node.js · Spring Boot · Redis · RabbitMQ
+  highlights:
+    - label: Offline-first clinical workflows
+      text: Built local data persistence and synchronization so clinical and field teams operate reliably in low-connectivity environments.
+    - label: Concurrent backend reliability
+      text: Used Redis caching and RabbitMQ async messaging on Google Cloud to cut repeated SQL queries and improve API responsiveness under load.
+    - label: Full patient lifecycle
+      text: Shipped appointments, medical records, lab diagnostics, pharmaceutical ordering, telehealth, and integrated payment flows.
+
 - id: arcadereality
-  title: ArcadeReality
-  url: https://arcadereality.org
-  link_text: Visit ArcadeReality
+  title: Arcade Reality
+  subtitle: Creator–Brand Collaboration Platform
+  category: founder
+  category_label: Full-Stack Platform
+  metric: End-to-End SaaS
+  featured: false
   image: /assets/images/projects/arcadereality-desktop.webp
-  image_alt: ArcadeReality engineering studio website showing its service introduction and interactive code presentation
+  image_alt: ArcadeReality platform and engineering studio desktop interface
   image_width: 1200
   image_height: 833
   detail_image: /assets/images/projects/arcadereality-mobile.webp
-  detail_image_alt: Mobile view of the ArcadeReality engineering studio homepage
+  detail_image_alt: Mobile view of the ArcadeReality interface
   detail_image_width: 320
   detail_image_height: 693
-  image_caption: Desktop and mobile previews of the live ArcadeReality website
-  summary: A website I built for ArcadeReality, a senior engineering studio. It brings together engineering services, product case studies, technical writing, and a project inquiry flow.
-  overview: I built ArcadeReality’s public website to give the engineering studio a clear home for its services, work, and technical perspective. Visitors can explore engagement options, read case studies for Astera, Omari, and MakersMark, browse engineering articles, and outline a project through a structured inquiry form.
-  stack: Responsive web / Case studies / Technical publishing / Project inquiries
+  image_caption: Desktop and mobile views of Arcade Reality
+  url: https://arcadereality.org
+  link_text: Visit arcadereality.org
+  summary: Complete collaboration platform and engineering studio web presence featuring creator discovery, project applications, shared workspaces, milestones, asset reviews, and role-based team administration.
+  overview: Built across frontend, backend, APIs, PostgreSQL data models, Redis caching, authentication, and deployment with structured project inquiry flows and technical case studies.
+  stack: Next.js · React · TypeScript · Node.js · PostgreSQL · Redis
   highlights:
-    - label: Studio capabilities
-      text: Six engagement tracks covering product engineering, infrastructure, AI systems, security, legacy modernization, and platform development, alongside the studio’s delivery process.
-    - label: Work and technical writing
-      text: Product case studies and engineering articles covering architecture, Kotlin Multiplatform, commerce systems, payments, and integrations.
-    - label: Responsive project discovery
-      text: Desktop and mobile layouts, an interactive code presentation, and an inquiry form that collects the engagement track, budget range, timeline, project brief, and optional attachment.
+    - label: Shared project workspaces
+      text: Creator discovery, structured applications, milestone tracking, asset management, and deliverable review workflows.
+    - label: Role-based administration
+      text: Team permissions, real-time notifications, and structured client onboarding with project brief and scope collection.
+
+- id: udongo-bioconnect
+  title: Udongo & BioConnect
+  subtitle: Offline Field Sync & Biometric Identity
+  category: healthcare
+  category_label: Android · Biometrics
+  metric: Offline-First Native
+  featured: false
+  image: /assets/images/projects/udongo-bioconnect-showcase.jpg
+  image_alt: Udongo offline-first field sync and BioConnect biometric fingerprint verification mobile interfaces
+  image_width: 1200
+  image_height: 675
+  image_caption: Biometric verification and offline-first Android field sync interfaces
+  url: https://biosec.com.ng/
+  link_text: Learn more
+  summary: Native Android field data platform (Udongo on Google Play for IBM OCP JV) and biometric enrollment/verification suites (BioConnect & BioSuite) integrating Neurotechnology fingerprint SDKs with Spring Boot RBAC APIs.
+  overview: Engineered resilient local persistence, queued submissions with automatic retries, and asynchronous biometric capture, matching, and identity verification pipelines for constrained devices and intermittent networks.
+  stack: Kotlin · Java · Android SDK · Spring Boot · Neurotechnology SDK
+  highlights:
+    - label: Zero-loss field synchronization
+      text: Local persistence, field-form validation, queued retries, and payload tracing for agricultural extension agents in low-connectivity regions.
+    - label: Biometric identity verification
+      text: Integrated Neurotechnology fingerprint SDKs with Java/Spring Boot REST APIs, RBAC permissions, and traceable async verification results.

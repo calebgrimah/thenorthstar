@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: "en" }}">
+<html lang="{{ page.lang | default: 'en' }}">
   {%- include head.html -%}
-  <body class="{% if page.layout == 'home' %}site-home{% else %}site-interior{% endif %}" a="{{ site.theme_config.appearance | default: "auto" }}">
-    {% unless page.layout == 'home' %}<div class="interior-shell">{% include site_header.html %}</div>{% endunless %}
-    <main class="page-content" id="main-content" aria-label="Content">
-      <div class="w">
+  <body class="{% if page.layout == 'home' %}site-home{% else %}site-interior{% endif %}">
+    {% include site_header.html %}
+
+    {% if page.layout == 'home' %}
+      <main id="start" class="site-main">
         {{ content }}
-      </div>
-    </main>
-    {% unless page.layout == 'home' %}<div class="interior-shell">{% include site_footer.html %}</div>{% endunless %}
+      </main>
+    {% else %}
+      <main class="site-main" id="main-content" aria-label="Content">
+        <div class="site-container">
+          {% include breadcrumbs.html %}
+          {{ content }}
+        </div>
+      </main>
+    {% endif %}
+
+    {% include site_footer.html %}
+    {% include booking_modal.html %}
+    <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
 
     {%-if site.goat_counter and jekyll.environment == "production"-%}
       {%-include goat_counter.html-%}

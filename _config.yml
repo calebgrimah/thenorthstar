@@ -49,11 +49,18 @@ include:
 #   - vendor/gems/
 #   - vendor/ruby/
 
-# Keep build tools and full-resolution source media out of the published site.
+# Keep build tools, IDE config, secrets, and full-resolution source media out of the published site.
 exclude:
   - .jekyll-cache
   - .sass-cache
+  - .bundle
+  - .idea
+  - .vscode
+  - .env
+  - .env.*
+  - .DS_Store
   - vendor
+  - node_modules
   - Gemfile
   - Gemfile.lock
   - assets/images/caleb-grimah-profile-original.JPG
