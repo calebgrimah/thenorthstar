@@ -429,7 +429,6 @@ description: Senior Software Engineer with 8+ years building production web, mob
         <div class="contact-grid">
           <a href="mailto:caleb.grimah@gmail.com" class="text-link">caleb.grimah@gmail.com</a>
           <a href="mailto:lamar.grimah@gmail.com" class="text-link">lamar.grimah@gmail.com</a>
-          <a href="tel:+2347060624870" class="text-link">+234 706 062 4870</a>
         </div>
 
         <div class="contact-actions">

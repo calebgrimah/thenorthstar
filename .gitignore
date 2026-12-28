@@ -1,7 +1,45 @@
+# Jekyll & Ruby build artifacts
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
 *.gem
-.bundle
-.jekyll-cache
-.sass-cache
-_site
-vendor
 Gemfile.lock
+
+# Secrets, environment files & credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*credentials*.json
+*secrets*.yml
+*secrets*.yaml
+.netrc
+
+# IDEs & editors
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS artifacts
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Tooling, logs & temporary files
+node_modules/
+__pycache__/
+*.pyc
+*.log
+tmp/
+.tmp/
